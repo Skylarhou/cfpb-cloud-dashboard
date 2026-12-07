@@ -164,7 +164,13 @@ PAGE = """
     <h1>Consumer Complaint<br>Analytics.</h1>
     <p class="subtitle">
         Weekly insights into consumer financial complaints.<br>
-        Week starting {{ stats.first_week or 'N/A' }} through {{ stats.last_week or 'N/A' }}
+        
+        Selected weeks:
+        {{ stats.first_week or 'N/A' }} –
+        {{ stats.last_week or 'N/A' }}<br>
+        Latest successful data batch:
+        {{ latest_successful_date or 'No successful batch recorded' }}
+
     </p>
 
 
@@ -815,7 +821,7 @@ def load_anomalies(cursor, start, end, company, product, view, page, weeks):
         values.append(product)
 
     scope = " AND ".join(conditions)
-    table = "public.weekly_anomaly_scores"
+    table = "replay.weekly_anomaly_scores"
 
     cursor.execute(f"""
         SELECT COUNT(*) AS records,
@@ -922,11 +928,11 @@ def home():
     filtered_where = " AND ".join(conditions)
 
     if company or product:
-        summary_table = "public.weekly_company_product"
+        summary_table = "replay.weekly_company_product"
         summary_where = filtered_where
         summary_values = filter_values
     else:
-        summary_table = "public.weekly_overall"
+        summary_table = "replay.weekly_overall"
         summary_where = "week_start BETWEEN %s AND %s"
         summary_values = [start, end]
 
@@ -942,6 +948,14 @@ def home():
         row_factory=dict_row,
     ) as connection:
         with connection.cursor() as cursor:
+            cursor.execute("""
+                SELECT MAX(batch_date) AS last_successful_date
+                FROM replay.pipeline_runs
+                WHERE status = %s
+            """, ["success"])
+            latest_successful_date = (
+                cursor.fetchone()["last_successful_date"]
+            )
             # Table names and SQL clauses come from fixed strings above.
             # All user-selected values use SQL parameters.
             cursor.execute(f"""
@@ -979,7 +993,7 @@ def home():
                 SELECT
                     COALESCE(NULLIF(company, ''), 'Unknown company') AS label,
                     SUM(complaint_count) AS count
-                FROM public.weekly_company_product
+                FROM replay.weekly_company_product
                 WHERE {filtered_where}
                 GROUP BY 1
                 ORDER BY count DESC, label
@@ -994,7 +1008,7 @@ def home():
                 SELECT
                     COALESCE(NULLIF(product, ''), 'Unknown product') AS label,
                     SUM(complaint_count) AS count
-                FROM public.weekly_company_product
+                FROM replay.weekly_company_product
                 WHERE {filtered_where}
                 GROUP BY 1
                 ORDER BY count DESC, label
@@ -1007,7 +1021,7 @@ def home():
 
             cursor.execute("""
                 SELECT DISTINCT company
-                FROM public.weekly_company_product
+                FROM replay.weekly_company_product
                 WHERE company IS NOT NULL AND company <> ''
                   AND week_start BETWEEN %s AND %s
                   AND (%s::text IS NULL OR product = %s)
@@ -1019,7 +1033,7 @@ def home():
 
             cursor.execute("""
                 SELECT DISTINCT product
-                FROM public.weekly_company_product
+                FROM replay.weekly_company_product
                 WHERE product IS NOT NULL AND product <> ''
                   AND week_start BETWEEN %s AND %s
                   AND (%s::text IS NULL OR company = %s)
@@ -1066,5 +1080,6 @@ def home():
         company_options=company_options,
         product_options=product_options,
         anomaly=anomaly,
+        latest_successful_date=latest_successful_date,
     )
 
