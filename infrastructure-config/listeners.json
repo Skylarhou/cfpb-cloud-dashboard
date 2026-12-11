@@ -1,0 +1,29 @@
+{
+    "Listeners": [
+        {
+            "ListenerArn": "arn:aws:elasticloadbalancing:us-east-1:339713003093:listener/app/cfpb-alb/b1a85aa3c701158c/33b8da83ca74edb3",
+            "LoadBalancerArn": "arn:aws:elasticloadbalancing:us-east-1:339713003093:loadbalancer/app/cfpb-alb/b1a85aa3c701158c",
+            "Port": 80,
+            "Protocol": "HTTP",
+            "DefaultActions": [
+                {
+                    "Type": "forward",
+                    "TargetGroupArn": "arn:aws:elasticloadbalancing:us-east-1:339713003093:targetgroup/cfpb-flask-tg/ddaa746c60a83d68",
+                    "Order": 1,
+                    "ForwardConfig": {
+                        "TargetGroups": [
+                            {
+                                "TargetGroupArn": "arn:aws:elasticloadbalancing:us-east-1:339713003093:targetgroup/cfpb-flask-tg/ddaa746c60a83d68",
+                                "Weight": 1
+                            }
+                        ],
+                        "TargetGroupStickinessConfig": {
+                            "Enabled": false,
+                            "DurationSeconds": 3600
+                        }
+                    }
+                }
+            ]
+        }
+    ]
+}

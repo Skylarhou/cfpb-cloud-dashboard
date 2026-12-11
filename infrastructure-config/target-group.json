@@ -1,0 +1,28 @@
+{
+    "TargetGroups": [
+        {
+            "TargetGroupArn": "arn:aws:elasticloadbalancing:us-east-1:339713003093:targetgroup/cfpb-flask-tg/ddaa746c60a83d68",
+            "TargetGroupName": "cfpb-flask-tg",
+            "Protocol": "HTTP",
+            "Port": 5000,
+            "VpcId": "vpc-07cfe9c62914ad9fd",
+            "HealthCheckProtocol": "HTTP",
+            "HealthCheckPort": "traffic-port",
+            "HealthCheckEnabled": true,
+            "HealthCheckIntervalSeconds": 30,
+            "HealthCheckTimeoutSeconds": 10,
+            "HealthyThresholdCount": 2,
+            "UnhealthyThresholdCount": 3,
+            "HealthCheckPath": "/healthz",
+            "Matcher": {
+                "HttpCode": "200,404"
+            },
+            "LoadBalancerArns": [
+                "arn:aws:elasticloadbalancing:us-east-1:339713003093:loadbalancer/app/cfpb-alb/b1a85aa3c701158c"
+            ],
+            "TargetType": "instance",
+            "ProtocolVersion": "HTTP1",
+            "IpAddressType": "ipv4"
+        }
+    ]
+}

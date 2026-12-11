@@ -1,0 +1,34 @@
+{
+    "NotificationConfigurations": [
+        {
+            "AutoScalingGroupName": "cfpb-flask-asg",
+            "TopicARN": "arn:aws:sns:us-east-1:339713003093:cfpb-alerts",
+            "NotificationType": "autoscaling:EC2_INSTANCE_LAUNCH"
+        },
+        {
+            "AutoScalingGroupName": "cfpb-flask-asg",
+            "TopicARN": "arn:aws:sns:us-east-1:339713003093:cfpb-alerts",
+            "NotificationType": "autoscaling:EC2_INSTANCE_LAUNCH_ERROR"
+        },
+        {
+            "AutoScalingGroupName": "cfpb-flask-asg",
+            "TopicARN": "arn:aws:sns:us-east-1:339713003093:cfpb-alerts",
+            "NotificationType": "autoscaling:EC2_INSTANCE_TERMINATE"
+        },
+        {
+            "AutoScalingGroupName": "cfpb-flask-asg",
+            "TopicARN": "arn:aws:sns:us-east-1:339713003093:cfpb-alerts",
+            "NotificationType": "autoscaling:EC2_INSTANCE_TERMINATE_ERROR"
+        },
+        {
+            "AutoScalingGroupName": "cfpb-flask-asg",
+            "TopicARN": "arn:aws:sns:us-east-1:339713003093:cfpb-alerts",
+            "NotificationType": "autoscaling:EC2_ROOT_VOLUME_REPLACEMENT"
+        },
+        {
+            "AutoScalingGroupName": "cfpb-flask-asg",
+            "TopicARN": "arn:aws:sns:us-east-1:339713003093:cfpb-alerts",
+            "NotificationType": "autoscaling:EC2_ROOT_VOLUME_REPLACEMENT_ERROR"
+        }
+    ]
+}

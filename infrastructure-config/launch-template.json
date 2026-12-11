@@ -1,0 +1,76 @@
+{
+    "LaunchTemplateVersions": [
+        {
+            "LaunchTemplateId": "lt-033ca45ecb98c787e",
+            "LaunchTemplateName": "cfpb-flask-lt",
+            "VersionNumber": 2,
+            "VersionDescription": "v2 - final dashboard (cfpb-flask-ami-v2)",
+            "CreateTime": "2026-12-09T22:13:15+00:00",
+            "CreatedBy": "arn:aws:sts::339713003093:assumed-role/voclabs/user5718787=Group_6_Cloud",
+            "DefaultVersion": true,
+            "LaunchTemplateData": {
+                "IamInstanceProfile": {
+                    "Arn": "arn:aws:iam::339713003093:instance-profile/LabInstanceProfile"
+                },
+                "ImageId": "ami-0f7a221012e5b4be1",
+                "InstanceType": "t3.micro",
+                "TagSpecifications": [
+                    {
+                        "ResourceType": "instance",
+                        "Tags": [
+                            {
+                                "Key": "Name",
+                                "Value": "cfpb-flask-asg"
+                            }
+                        ]
+                    }
+                ],
+                "SecurityGroupIds": [
+                    "sg-09bc9fd3d20474c2f"
+                ],
+                "MetadataOptions": {
+                    "HttpTokens": "required"
+                }
+            },
+            "Operator": {
+                "Managed": false
+            }
+        },
+        {
+            "LaunchTemplateId": "lt-033ca45ecb98c787e",
+            "LaunchTemplateName": "cfpb-flask-lt",
+            "VersionNumber": 1,
+            "VersionDescription": "Flask dashboard from cfpb-flask-ami-v1",
+            "CreateTime": "2026-12-05T23:11:15+00:00",
+            "CreatedBy": "arn:aws:sts::339713003093:assumed-role/voclabs/user5718787=Group_6_Cloud",
+            "DefaultVersion": false,
+            "LaunchTemplateData": {
+                "IamInstanceProfile": {
+                    "Arn": "arn:aws:iam::339713003093:instance-profile/LabInstanceProfile"
+                },
+                "ImageId": "ami-0fca265f0aa076456",
+                "InstanceType": "t3.micro",
+                "TagSpecifications": [
+                    {
+                        "ResourceType": "instance",
+                        "Tags": [
+                            {
+                                "Key": "Name",
+                                "Value": "cfpb-flask-asg"
+                            }
+                        ]
+                    }
+                ],
+                "SecurityGroupIds": [
+                    "sg-09bc9fd3d20474c2f"
+                ],
+                "MetadataOptions": {
+                    "HttpTokens": "required"
+                }
+            },
+            "Operator": {
+                "Managed": false
+            }
+        }
+    ]
+}

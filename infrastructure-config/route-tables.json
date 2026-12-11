@@ -1,0 +1,149 @@
+{
+    "RouteTables": [
+        {
+            "Associations": [
+                {
+                    "Main": false,
+                    "RouteTableAssociationId": "rtbassoc-0c2052c12f6776f9f",
+                    "RouteTableId": "rtb-0d55df637cc632580",
+                    "SubnetId": "subnet-0cc1676ab62bf3599",
+                    "AssociationState": {
+                        "State": "associated"
+                    }
+                },
+                {
+                    "Main": false,
+                    "RouteTableAssociationId": "rtbassoc-0f8f18cb326507d9c",
+                    "RouteTableId": "rtb-0d55df637cc632580",
+                    "SubnetId": "subnet-0c9d87c677adb2abb",
+                    "AssociationState": {
+                        "State": "associated"
+                    }
+                }
+            ],
+            "PropagatingVgws": [],
+            "RouteTableId": "rtb-0d55df637cc632580",
+            "Routes": [
+                {
+                    "DestinationCidrBlock": "10.0.0.0/16",
+                    "GatewayId": "local",
+                    "Origin": "CreateRouteTable",
+                    "State": "active"
+                },
+                {
+                    "DestinationCidrBlock": "0.0.0.0/0",
+                    "GatewayId": "igw-052e2017d8f2500de",
+                    "Origin": "CreateRoute",
+                    "State": "active"
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Name",
+                    "Value": "cfpb-rtb-public"
+                }
+            ],
+            "VpcId": "vpc-07cfe9c62914ad9fd",
+            "OwnerId": "339713003093"
+        },
+        {
+            "Associations": [
+                {
+                    "Main": false,
+                    "RouteTableAssociationId": "rtbassoc-05f55fbf882f2ad5b",
+                    "RouteTableId": "rtb-08f06bba91c881a22",
+                    "SubnetId": "subnet-002d01c1e68e478fe",
+                    "AssociationState": {
+                        "State": "associated"
+                    }
+                }
+            ],
+            "PropagatingVgws": [],
+            "RouteTableId": "rtb-08f06bba91c881a22",
+            "Routes": [
+                {
+                    "DestinationCidrBlock": "10.0.0.0/16",
+                    "GatewayId": "local",
+                    "Origin": "CreateRouteTable",
+                    "State": "active"
+                },
+                {
+                    "DestinationPrefixListId": "pl-63a5400a",
+                    "GatewayId": "vpce-00e61b0c2412e6475",
+                    "Origin": "CreateRoute",
+                    "State": "active"
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Name",
+                    "Value": "cfpb-rtb-private2-us-east-1b"
+                }
+            ],
+            "VpcId": "vpc-07cfe9c62914ad9fd",
+            "OwnerId": "339713003093"
+        },
+        {
+            "Associations": [
+                {
+                    "Main": false,
+                    "RouteTableAssociationId": "rtbassoc-0ef6c8dd2068d389f",
+                    "RouteTableId": "rtb-000dd8d60df087bdf",
+                    "SubnetId": "subnet-05e02aec43c1d3992",
+                    "AssociationState": {
+                        "State": "associated"
+                    }
+                }
+            ],
+            "PropagatingVgws": [],
+            "RouteTableId": "rtb-000dd8d60df087bdf",
+            "Routes": [
+                {
+                    "DestinationCidrBlock": "10.0.0.0/16",
+                    "GatewayId": "local",
+                    "Origin": "CreateRouteTable",
+                    "State": "active"
+                },
+                {
+                    "DestinationPrefixListId": "pl-63a5400a",
+                    "GatewayId": "vpce-00e61b0c2412e6475",
+                    "Origin": "CreateRoute",
+                    "State": "active"
+                }
+            ],
+            "Tags": [
+                {
+                    "Key": "Name",
+                    "Value": "cfpb-rtb-private1-us-east-1a"
+                }
+            ],
+            "VpcId": "vpc-07cfe9c62914ad9fd",
+            "OwnerId": "339713003093"
+        },
+        {
+            "Associations": [
+                {
+                    "Main": true,
+                    "RouteTableAssociationId": "rtbassoc-070bb0ed9437011f1",
+                    "RouteTableId": "rtb-094c29aa325e0989a",
+                    "AssociationState": {
+                        "State": "associated"
+                    }
+                }
+            ],
+            "PropagatingVgws": [],
+            "RouteTableId": "rtb-094c29aa325e0989a",
+            "Routes": [
+                {
+                    "DestinationCidrBlock": "10.0.0.0/16",
+                    "GatewayId": "local",
+                    "Origin": "CreateRouteTable",
+                    "State": "active"
+                }
+            ],
+            "Tags": [],
+            "VpcId": "vpc-07cfe9c62914ad9fd",
+            "OwnerId": "339713003093"
+        }
+    ]
+}

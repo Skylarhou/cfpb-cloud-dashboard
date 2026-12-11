@@ -1,0 +1,32 @@
+{
+    "DBSubnetGroups": [
+        {
+            "DBSubnetGroupName": "cfpb-db-subnet-group",
+            "DBSubnetGroupDescription": "Private subnets for CFPB RDS",
+            "VpcId": "vpc-07cfe9c62914ad9fd",
+            "SubnetGroupStatus": "Complete",
+            "Subnets": [
+                {
+                    "SubnetIdentifier": "subnet-05e02aec43c1d3992",
+                    "SubnetAvailabilityZone": {
+                        "Name": "us-east-1a"
+                    },
+                    "SubnetOutpost": {},
+                    "SubnetStatus": "Active"
+                },
+                {
+                    "SubnetIdentifier": "subnet-002d01c1e68e478fe",
+                    "SubnetAvailabilityZone": {
+                        "Name": "us-east-1b"
+                    },
+                    "SubnetOutpost": {},
+                    "SubnetStatus": "Active"
+                }
+            ],
+            "DBSubnetGroupArn": "arn:aws:rds:us-east-1:339713003093:subgrp:cfpb-db-subnet-group",
+            "SupportedNetworkTypes": [
+                "IPV4"
+            ]
+        }
+    ]
+}

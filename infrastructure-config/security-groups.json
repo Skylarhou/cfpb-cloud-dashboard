@@ -1,0 +1,203 @@
+{
+    "SecurityGroups": [
+        {
+            "GroupId": "sg-07cc0becd30f60a51",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "-1",
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ],
+            "VpcId": "vpc-07cfe9c62914ad9fd",
+            "SecurityGroupArn": "arn:aws:ec2:us-east-1:339713003093:security-group/sg-07cc0becd30f60a51",
+            "OwnerId": "339713003093",
+            "GroupName": "cfpb-alb-sg",
+            "Description": "ALB for Flask dashboard - HTTP from internet",
+            "IpPermissions": [
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 80,
+                    "ToPort": 80,
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ]
+        },
+        {
+            "GroupId": "sg-0ff7037c2d934bb35",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "-1",
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ],
+            "VpcId": "vpc-07cfe9c62914ad9fd",
+            "SecurityGroupArn": "arn:aws:ec2:us-east-1:339713003093:security-group/sg-0ff7037c2d934bb35",
+            "OwnerId": "339713003093",
+            "GroupName": "cfpb-etl-sg",
+            "Description": "ETL processing server",
+            "IpPermissions": [
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 22,
+                    "ToPort": 22,
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": [
+                        {
+                            "PrefixListId": "pl-0e4bcff02b13bef1e"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "GroupId": "sg-0a29cfb92ce27ad0e",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "-1",
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ],
+            "VpcId": "vpc-07cfe9c62914ad9fd",
+            "SecurityGroupArn": "arn:aws:ec2:us-east-1:339713003093:security-group/sg-0a29cfb92ce27ad0e",
+            "OwnerId": "339713003093",
+            "GroupName": "cfpb-rds-sg",
+            "Description": "RDS PostgreSQL, app tier only",
+            "IpPermissions": [
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 5432,
+                    "ToPort": 5432,
+                    "UserIdGroupPairs": [
+                        {
+                            "UserId": "339713003093",
+                            "GroupId": "sg-09bc9fd3d20474c2f"
+                        },
+                        {
+                            "UserId": "339713003093",
+                            "GroupId": "sg-0ff7037c2d934bb35"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ]
+        },
+        {
+            "GroupId": "sg-09bc9fd3d20474c2f",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "-1",
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ],
+            "VpcId": "vpc-07cfe9c62914ad9fd",
+            "SecurityGroupArn": "arn:aws:ec2:us-east-1:339713003093:security-group/sg-09bc9fd3d20474c2f",
+            "OwnerId": "339713003093",
+            "GroupName": "cfpb-flask-sg",
+            "Description": "Flask dashboard web server",
+            "IpPermissions": [
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 22,
+                    "ToPort": 22,
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": [
+                        {
+                            "PrefixListId": "pl-0e4bcff02b13bef1e"
+                        }
+                    ]
+                },
+                {
+                    "IpProtocol": "tcp",
+                    "FromPort": 5000,
+                    "ToPort": 5000,
+                    "UserIdGroupPairs": [
+                        {
+                            "Description": "From ALB",
+                            "UserId": "339713003093",
+                            "GroupId": "sg-07cc0becd30f60a51"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ]
+        },
+        {
+            "GroupId": "sg-0fc1474bbe170d6f0",
+            "IpPermissionsEgress": [
+                {
+                    "IpProtocol": "-1",
+                    "UserIdGroupPairs": [],
+                    "IpRanges": [
+                        {
+                            "CidrIp": "0.0.0.0/0"
+                        }
+                    ],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ],
+            "VpcId": "vpc-07cfe9c62914ad9fd",
+            "SecurityGroupArn": "arn:aws:ec2:us-east-1:339713003093:security-group/sg-0fc1474bbe170d6f0",
+            "OwnerId": "339713003093",
+            "GroupName": "default",
+            "Description": "default VPC security group",
+            "IpPermissions": [
+                {
+                    "IpProtocol": "-1",
+                    "UserIdGroupPairs": [
+                        {
+                            "UserId": "339713003093",
+                            "GroupId": "sg-0fc1474bbe170d6f0"
+                        }
+                    ],
+                    "IpRanges": [],
+                    "Ipv6Ranges": [],
+                    "PrefixListIds": []
+                }
+            ]
+        }
+    ]
+}
