@@ -1,0 +1,65 @@
+dataset,field,storage_type,description
+complaints_cleaned.parquet,date_received,timestamp[ns],Date the CFPB received the complaint.
+complaints_cleaned.parquet,product,string,Source financial product category; historical categories are not harmonized.
+complaints_cleaned.parquet,sub_product,string,Source financial sub-product category; nullable.
+complaints_cleaned.parquet,issue,string,Source complaint issue category; nullable.
+complaints_cleaned.parquet,sub_issue,string,Source complaint sub-issue category; nullable.
+complaints_cleaned.parquet,company_public_response,string,Source public response text/category; missing does not imply no response to the consumer.
+complaints_cleaned.parquet,company,string,Source company name with surrounding whitespace removed; no entity consolidation.
+complaints_cleaned.parquet,state,string,Source state/jurisdiction code; nullable and not externally validated.
+complaints_cleaned.parquet,zip_code,string,Source ZIP text; retain leading zeros and masked characters.
+complaints_cleaned.parquet,tags,string,Optional source tags; missing values are retained.
+complaints_cleaned.parquet,submitted_via,string,Source complaint submission channel.
+complaints_cleaned.parquet,date_sent_to_company,timestamp[ns],Date the complaint was sent to the company; not a response date.
+complaints_cleaned.parquet,company_response_to_consumer,string,Source company response outcome; nullable.
+complaints_cleaned.parquet,timely_response,string,Source Yes/No timely response indicator.
+complaints_cleaned.parquet,complaint_id,string,Source complaint identifier; retain as text.
+complaints_cleaned.parquet,date_received_raw,string,Source receipt date text after whitespace trimming.
+complaints_cleaned.parquet,date_received_invalid,bool,True when nonblank receipt date text could not be parsed.
+complaints_cleaned.parquet,date_sent_to_company_raw,string,Source forwarding date text after whitespace trimming.
+complaints_cleaned.parquet,date_sent_to_company_invalid,bool,True when nonblank forwarding date text could not be parsed.
+complaints_cleaned.parquet,received_year,int16,Calendar year of date_received; partition key.
+complaints_cleaned.parquet,received_month,int8,"Calendar month of date_received, from 1 to 12; partition key."
+complaints_cleaned.parquet,week_start,timestamp[ns],Monday starting the complaint receipt week.
+complaints_cleaned.parquet,timely_response_flag,bool,"Nullable boolean: Yes=True, No=False, other or missing=null."
+complaints_cleaned.parquet,timely_response_unrecognized,bool,True when a nonblank timely response value is neither Yes nor No.
+complaints_cleaned.parquet,sent_before_received,bool,True when the forwarding date precedes the receipt date.
+weekly_overall.parquet,week_start,timestamp[ns],Monday starting the complaint receipt week.
+weekly_overall.parquet,complaint_count,int64,Number of complaints in the group.
+weekly_overall.parquet,timely_yes_count,int64,Number of complaints with timely_response_flag=True.
+weekly_overall.parquet,timely_no_count,int64,Number of complaints with timely_response_flag=False.
+weekly_overall.parquet,timely_unknown_count,int64,Number of complaints with a null timely_response_flag.
+weekly_overall.parquet,date_order_flag_count,int64,Number of complaints with sent_before_received=True.
+weekly_overall.parquet,timely_response_rate,double,timely_yes_count / (timely_yes_count + timely_no_count); null when the denominator is zero.
+weekly_company_product.parquet,week_start,timestamp[ns],Monday starting the complaint receipt week.
+weekly_company_product.parquet,company,string,Source company name with surrounding whitespace removed; no entity consolidation.
+weekly_company_product.parquet,product,string,Source financial product category; historical categories are not harmonized.
+weekly_company_product.parquet,complaint_count,int64,Number of complaints in the group.
+weekly_company_product.parquet,timely_yes_count,int64,Number of complaints with timely_response_flag=True.
+weekly_company_product.parquet,timely_no_count,int64,Number of complaints with timely_response_flag=False.
+weekly_company_product.parquet,timely_unknown_count,int64,Number of complaints with a null timely_response_flag.
+weekly_company_product.parquet,date_order_flag_count,int64,Number of complaints with sent_before_received=True.
+weekly_company_product.parquet,timely_response_rate,double,timely_yes_count / (timely_yes_count + timely_no_count); null when the denominator is zero.
+weekly_state_product.parquet,week_start,timestamp[ns],Monday starting the complaint receipt week.
+weekly_state_product.parquet,state,string,Source state/jurisdiction code; nullable and not externally validated.
+weekly_state_product.parquet,product,string,Source financial product category; historical categories are not harmonized.
+weekly_state_product.parquet,complaint_count,int64,Number of complaints in the group.
+weekly_state_product.parquet,timely_yes_count,int64,Number of complaints with timely_response_flag=True.
+weekly_state_product.parquet,timely_no_count,int64,Number of complaints with timely_response_flag=False.
+weekly_state_product.parquet,timely_unknown_count,int64,Number of complaints with a null timely_response_flag.
+weekly_state_product.parquet,date_order_flag_count,int64,Number of complaints with sent_before_received=True.
+weekly_state_product.parquet,timely_response_rate,double,timely_yes_count / (timely_yes_count + timely_no_count); null when the denominator is zero.
+weekly_product_issue.parquet,week_start,timestamp[ns],Monday starting the complaint receipt week.
+weekly_product_issue.parquet,product,string,Source financial product category; historical categories are not harmonized.
+weekly_product_issue.parquet,issue,string,Source complaint issue category; nullable.
+weekly_product_issue.parquet,complaint_count,int64,Number of complaints in the group.
+weekly_product_issue.parquet,timely_yes_count,int64,Number of complaints with timely_response_flag=True.
+weekly_product_issue.parquet,timely_no_count,int64,Number of complaints with timely_response_flag=False.
+weekly_product_issue.parquet,timely_unknown_count,int64,Number of complaints with a null timely_response_flag.
+weekly_product_issue.parquet,date_order_flag_count,int64,Number of complaints with sent_before_received=True.
+weekly_product_issue.parquet,timely_response_rate,double,timely_yes_count / (timely_yes_count + timely_no_count); null when the denominator is zero.
+weekly_calendar.parquet,week_start,timestamp[ns],Monday starting the complaint receipt week.
+weekly_calendar.parquet,week_end,timestamp[ns],Sunday ending the reporting week.
+weekly_calendar.parquet,within_observed_date_bounds,bool,True when the entire week falls within observed source date bounds; not a guarantee of publication completeness.
+weekly_calendar.parquet,source_min_date,timestamp[ns],Earliest complaint receipt date in this snapshot.
+weekly_calendar.parquet,source_max_date,timestamp[ns],Latest complaint receipt date in this snapshot.
