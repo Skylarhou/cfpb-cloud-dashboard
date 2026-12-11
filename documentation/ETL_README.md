@@ -76,5 +76,7 @@ Automatic triggering and atomic publication across stages are not implemented.
 ## Excluded material
 Raw data, Parquet outputs, baseline data, database contents, virtual environments,
 passwords and AWS credentials are excluded from this submission.
-Initial full-dataset cleaning notebook and database schema documentation
-must be supplied separately if available.
+The historical cleaning and aggregation notebook is included at
+code/full_dataset/simple_data_exploration.ipynb.
+Field definitions are provided in documentation/data_dictionary.csv.
+Database schema and grants are prerequisites and are not included here.
